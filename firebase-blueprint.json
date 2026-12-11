@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account, personal profile details, and preferences record isolated by owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "company", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "pending_deletion"] },
+        "preferredLang": { "type": "string", "enum": ["en", "fr", "ar"] },
+        "emailNotifications": { "type": "boolean" },
+        "profileVisible": { "type": "boolean" },
+        "username": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_.\\-]*$" },
+        "avatarUrl": { "type": "string", "maxLength": 120000 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "university": { "type": "string", "maxLength": 140 },
+        "academicLevel": { "type": "string", "maxLength": 60 },
+        "fieldOfStudy": { "type": "string", "maxLength": 120 },
+        "skills": { "type": "array" },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "themeMode": { "type": "string", "enum": ["dark", "light", "system"] },
+        "accentTheme": { "type": "string", "enum": ["purple", "blue", "pink", "emerald"] },
+        "compactMode": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "platformNotifications": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyOpportunities": { "type": "boolean" },
+        "notifyApplications": { "type": "boolean" },
+        "notifyUpdates": { "type": "boolean" },
+        "infoVisibility": { "type": "string", "enum": ["everyone", "companies", "private"] },
+        "showEmailOnProfile": { "type": "boolean" },
+        "showPhoneOnProfile": { "type": "boolean" },
+        "loginAlerts": { "type": "boolean" },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "currency": { "type": "string", "maxLength": 12 },
+        "sessionEpoch": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "preferredLang", "emailNotifications", "profileVisible", "createdAt", "updatedAt"]
+    },
+    "UserSession": {
+      "title": "UserSession",
+      "description": "Active device/browser session metadata for user session management.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "browser": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "epoch": { "type": "number" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "deviceLabel", "browser", "platform", "epoch", "lastActiveAt", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator grant record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Publicly discoverable student talent profile (no private PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "headline": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "university": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "academicField": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "graduationYear": { "type": "number" },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "mainSkill": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "skillCategory": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "experienceLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Expert"] },
+        "hourlyRate": { "type": "number" },
+        "availability": { "type": "string", "enum": ["Available", "Part-time", "Internship", "Unavailable"] },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "cvFileName": { "type": "string", "maxLength": 180 },
+        "avatarHue": { "type": "string", "maxLength": 40 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "headline", "university", "academicField", "graduationYear", "location", "bio", "mainSkill", "skillCategory", "experienceLevel", "hourlyRate", "availability", "isPublic", "createdAt", "updatedAt"]
+    },
+    "CompanyProfile": {
+      "title": "CompanyProfile",
+      "description": "Public company profile for marketplace attribution and verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "industry": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 300 },
+        "companySize": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1800 },
+        "logoCode": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "companyName", "industry", "location", "companySize", "description", "logoCode", "verified", "createdAt", "updatedAt"]
+    },
+    "Industry": {
+      "title": "Industry",
+      "description": "Industry taxonomy category for opportunities.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "createdAt"]
+    },
+    "SkillCategory": {
+      "title": "SkillCategory",
+      "description": "Skill taxonomy category for student talent and services.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "createdAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Student-published skill service offering.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Expert"] },
+        "price": { "type": "number" },
+        "deliveryDays": { "type": "number" },
+        "tags": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "category", "title", "description", "level", "price", "deliveryDays", "tags", "isActive", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Internship, training program, or project published by a company.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "companyLogoCode": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "companyVerified": { "type": "boolean" },
+        "industry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["Internship", "Training", "Project", "Part-Time"] },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "remoteMode": { "type": "string", "enum": ["Remote", "Hybrid", "On-site"] },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "price": { "type": "number" },
+        "shortDescription": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "fullDescription": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "requirements": { "type": "array" },
+        "status": { "type": "string", "enum": ["open", "closed", "draft"] },
+        "applicantsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "companyName", "companyLogoCode", "companyVerified", "industry", "title", "type", "location", "remoteMode", "duration", "price", "shortDescription", "fullDescription", "requirements", "status", "applicantsCount", "createdAt", "updatedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Student application to a company opportunity.",
+      "type": "object",
+      "properties": {
+        "opportunityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentUniversity": { "type": "string", "maxLength": 140 },
+        "coverLetter": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "portfolioLink": { "type": "string", "maxLength": 300 },
+        "cvFileName": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "shortlisted", "accepted", "rejected", "withdrawn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["opportunityId", "opportunityTitle", "companyId", "companyName", "studentId", "studentName", "coverLetter", "status", "createdAt", "updatedAt"]
+    },
+    "SavedOpportunity": {
+      "title": "SavedOpportunity",
+      "description": "Student wishlist bookmark for an opportunity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "type": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 120 },
+        "duration": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "opportunityId", "opportunityTitle", "companyName", "type", "location", "duration", "price", "createdAt"]
+    },
+    "SavedStudent": {
+      "title": "SavedStudent",
+      "description": "Company bookmark for a student talent profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "academicField": { "type": "string", "maxLength": 120 },
+        "university": { "type": "string", "maxLength": 140 },
+        "mainSkill": { "type": "string", "maxLength": 100 },
+        "hourlyRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "studentName", "academicField", "university", "mainSkill", "hourlyRate", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct conversation thread between a student and a company.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantAName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "participantBName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "participantAName", "participantBName", "subject", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "body", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "category": { "type": "string", "enum": ["application", "message", "system", "verification"] },
+        "link": { "type": "string", "maxLength": 200 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "link", "read", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public feedback review on a student or company profile.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "authorId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report submitted by a user for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["opportunity", "student", "company", "message", "platform"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "details": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact inquiry stored for admin review.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    },
+    "DeletionRequest": {
+      "title": "DeletionRequest",
+      "description": "User account deletion request logged for compliance and processing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "processed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "reason", "status", "createdAt"]
+    },
+    "SeedState": {
+      "title": "SeedState",
+      "description": "Singleton sentinel document tracking initial catalog initialization.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Private user account records" },
+    "/users/{userId}/sessions/{sessionId}": { "schema": { "$ref": "#/entities/UserSession" }, "description": "User active device sessions" },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Admin role grants" },
+    "/studentProfiles/{studentId}": { "schema": { "$ref": "#/entities/StudentProfile" }, "description": "Student public marketplace profiles" },
+    "/companyProfiles/{companyId}": { "schema": { "$ref": "#/entities/CompanyProfile" }, "description": "Company public profiles" },
+    "/industries/{industryId}": { "schema": { "$ref": "#/entities/Industry" }, "description": "Industry categories" },
+    "/skillCategories/{categoryId}": { "schema": { "$ref": "#/entities/SkillCategory" }, "description": "Skill categories" },
+    "/skills/{skillId}": { "schema": { "$ref": "#/entities/Skill" }, "description": "Student skill services" },
+    "/opportunities/{opportunityId}": { "schema": { "$ref": "#/entities/Opportunity" }, "description": "Company opportunities" },
+    "/applications/{applicationId}": { "schema": { "$ref": "#/entities/Application" }, "description": "Student applications" },
+    "/savedOpportunities/{savedId}": { "schema": { "$ref": "#/entities/SavedOpportunity" }, "description": "Saved opportunities wishlist" },
+    "/savedStudents/{savedId}": { "schema": { "$ref": "#/entities/SavedStudent" }, "description": "Saved students shortlist" },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Direct messaging threads" },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Messages inside a conversation" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications" },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Profile reviews" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation reports" },
+    "/contactMessages/{messageId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Contact form messages" },
+    "/deletionRequests/{requestId}": { "schema": { "$ref": "#/entities/DeletionRequest" }, "description": "Account deletion requests" },
+    "/appMeta/{docId}": { "schema": { "$ref": "#/entities/SeedState" }, "description": "Application metadata sentinel" }
+  }
+}

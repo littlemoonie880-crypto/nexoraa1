@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #050508;
+    --bg-surface: #171923;
+    --accent-purple: #A855F7;
+    --accent-blue: #287BFF;
+    --accent-pink: #FF3CAC;
+    --accent-green: #39FF88;
+    --font-display: "Outfit", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  html {
+    background-color: #050508;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050508;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes waveFlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(-24px, -8px, 0) scaleX(1.03);
+  }
+}
+
+@keyframes heroImageReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 14px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroFloatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes heroAmbientPulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes nebulaDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-36px, 28px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes nebulaDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(38px, -26px, 0) scale(0.96);
+    opacity: 0.98;
+  }
+}
+
+@keyframes nebulaPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes spiralRotateCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spiralRotateCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes neonBreathe {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes waveFlowSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(-28px, -14px, 0) scaleY(1.04);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 11s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 38s linear infinite;
+}
+
+.animate-wave-flow {
+  animation: waveFlow 14s ease-in-out infinite;
+}
+
+.animate-nebula-drift-a {
+  animation: nebulaDriftA 26s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-nebula-drift-b {
+  animation: nebulaDriftB 34s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-nebula-pulse {
+  animation: nebulaPulse 20s ease-in-out infinite;
+}
+
+.animate-spiral-cw {
+  animation: spiralRotateCw 115s linear infinite;
+}
+
+.animate-spiral-ccw {
+  animation: spiralRotateCcw 140s linear infinite;
+}
+
+.animate-neon-breathe {
+  animation: neonBreathe 12s ease-in-out infinite;
+}
+
+.animate-wave-flow-slow {
+  animation: waveFlowSlow 22s ease-in-out infinite;
+}
+
+.animate-hero-reveal {
+  animation: heroImageReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-hero-float {
+  animation: heroFloatSubtle 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.animate-hero-glow {
+  animation: heroAmbientPulse 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-spin-slow,
+  .animate-wave-flow,
+  .animate-nebula-drift-a,
+  .animate-nebula-drift-b,
+  .animate-nebula-pulse,
+  .animate-spiral-cw,
+  .animate-spiral-ccw,
+  .animate-neon-breathe,
+  .animate-wave-flow-slow,
+  .animate-hero-reveal,
+  .animate-hero-float,
+  .animate-hero-glow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232636;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A855F7;
+}
+
+/* Accent Theme Tokens */
+:root,
+html[data-accent="purple"] {
+  --accent-primary: #A855F7;
+  --accent-secondary: #287BFF;
+}
+
+html[data-accent="blue"] {
+  --accent-primary: #287BFF;
+  --accent-secondary: #38BDF8;
+}
+
+html[data-accent="pink"] {
+  --accent-primary: #FF3CAC;
+  --accent-secondary: #A855F7;
+}
+
+html[data-accent="emerald"] {
+  --accent-primary: #10B981;
+  --accent-secondary: #287BFF;
+}
+
+/* Light Mode Support (persisted from Settings > Appearance) */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #F4F6FB;
+  color: #0F172A;
+}
+
+html[data-theme="light"] #root {
+  filter: invert(0.93) hue-rotate(180deg);
+}
+
+html[data-theme="light"] #root img,
+html[data-theme="light"] #root video {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Explicit Reduced Motion Preference */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Compact Density Preference */
+html[data-compact="true"] .nexora-compact-card {
+  padding: 1rem !important;
+}
